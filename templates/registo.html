@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 bg-white p-4 rounded shadow-sm">
+        <h3 class="mb-3">Criar Conta</h3>
+        <form method="POST">
+            <div class="mb-3"><label>Nome Completo</label><input type="text" name="nome" class="form-control" required></div>
+            <div class="mb-3"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+            <div class="mb-3"><label>Palavra-passe</label><input type="password" name="password" class="form-control" required></div>
+            <div class="mb-3"><label>NIF</label><input type="text" name="nif" class="form-control"></div>
+            <div class="mb-3"><label>Telefone</label><input type="text" name="telefone" class="form-control"></div>
+            <button type="submit" class="btn btn-success w-100">Registar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}s

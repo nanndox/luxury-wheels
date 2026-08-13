@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Painel de Controlo do Gestor</h1>
+
+{% if alertas_5d or alertas_15d %}
+<div class="alert alert-warning shadow-sm">
+    <h5 class="fw-bold">⚠️ Alertas de Manutenção / Inspeção:</h5>
+    <ul>
+        {% for v in alertas_5d %}
+            <li><strong>Revisão em menos de 5 dias:</strong> {{ v.marca }} {{ v.modelo }} ({{ v.data_proxima_revisao }})</li>
+        {% endfor %}
+        {% for v in alertas_15d %}
+            <li><strong>Inspeção/Revisão a expirar (&lt;15 dias):</strong> {{ v.marca }} {{ v.modelo }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-primary text-white p-3 shadow-sm">
+            <h5>Faturamento do Mês</h5>
+            <h2>{{ faturamento }} €</h2>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-secondary text-white p-3 shadow-sm">
+            <h5>Total de Veículos Registados</h5>
+            <h2>{{ veiculos|length }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 shadow-sm">
+    <h5>Exportar Relatórios</h5>
+    <div>
+        <a href="/admin/exportar/veiculos/csv" class="btn btn-sm btn-outline-dark">Exportar Veículos (CSV)</a>
+        <a href="/admin/exportar/veiculos/excel" class="btn btn-sm btn-outline-success">Exportar Veículos (Excel)</a>
+        <a href="/admin/exportar/reservas/excel" class="btn btn-sm btn-outline-success">Exportar Reservas (Excel)</a>
+    </div>
+</div>
+
+<h3>Gestão de Frota</h3>
+<table class="table bg-white rounded shadow-sm">
+    <thead>
+        <tr>
+            <th>Veículo</th>
+            <th>Categoria</th>
+            <th>Próx. Revisão</th>
+            <th>Estado</th>
+            <th>Manutenção</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in veiculos %}
+        <tr>
+            <td>{{ v.marca }} {{ v.modelo }}</td>
+            <td>{{ v.categoria }}</td>
+            <td>{{ v.data_proxima_revisao }}</td>
+            <td>
+                {% if v.em_manutencao %}
+                    <span class="badge bg-danger">Indisponível</span>
+                {% else %}
+                    <span class="badge bg-success">Ativo</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/admin/manutencao/{{ v.id }}" class="btn btn-sm btn-warning">Alternar Estado</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

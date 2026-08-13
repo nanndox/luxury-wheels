@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 bg-white p-4 rounded shadow-sm">
+        <h3>Reservar {{ veiculo.marca }} {{ veiculo.modelo }}</h3>
+        <p>Preço diário: <strong>{{ veiculo.valor_diaria }} €</strong></p>
+        <form method="POST">
+            <div class="mb-3"><label>Data de Início</label><input type="date" name="data_inicio" class="form-control" required></div>
+            <div class="mb-3"><label>Data de Fim</label><input type="date" name="data_fim" class="form-control" required></div>
+            <div class="mb-3">
+                <label>Forma de Pagamento</label>
+                <select name="forma_pagamento" class="form-select" required>
+                    {% for f in formas %}
+                        <option value="{{ f.id }}">{{ f.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Confirmar Reserva</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

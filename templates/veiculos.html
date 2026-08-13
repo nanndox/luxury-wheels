@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Frota Disponível</h2>
+<form method="GET" class="row g-3 mb-4 bg-white p-3 rounded shadow-sm">
+    <div class="col-md-3">
+        <select name="categoria" class="form-select">
+            <option value="">Todas Categorias</option>
+            <option value="Pequeno">Pequeno</option>
+            <option value="Médio">Médio</option>
+            <option value="Grande">Grande</option>
+            <option value="SUV">SUV</option>
+            <option value="Luxo">Luxo</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="transmissao" class="form-select">
+            <option value="">Todas Transmissões</option>
+            <option value="Manual">Manual</option>
+            <option value="Automático">Automático</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="tipo_veiculo" class="form-select">
+            <option value="">Todos Tipos</option>
+            <option value="Carro">Carro</option>
+            <option value="Moto">Moto</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+    </div>
+</form>
+
+<div class="row">
+    {% for v in veiculos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ v.marca }} {{ v.modelo }}</h5>
+                <p><strong>Categoria:</strong> {{ v.categoria }} | <strong>Transmissão:</strong> {{ v.transmissao }}</p>
+                <p class="text-success fw-bold fs-5">{{ v.valor_diaria }} € / dia</p>
+                <a href="/reservar/{{ v.id }}" class="btn btn-outline-primary w-100">Reservar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

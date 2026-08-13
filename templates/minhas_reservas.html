@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Minhas Reservas</h2>
+<table class="table table-striped bg-white rounded shadow-sm mt-3">
+    <thead>
+        <tr>
+            <th>Veículo</th>
+            <th>Início</th>
+            <th>Fim</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reservas %}
+        <tr>
+            <td>{{ r.veiculo.marca }} {{ r.veiculo.modelo }}</td>
+            <td>{{ r.data_inicio }}</td>
+            <td>{{ r.data_fim }}</td>
+            <td>{{ r.valor_total }} €</td>
+            <td><span class="badge bg-{{ 'success' if r.estado == 'Ativa' else 'danger' }}">{{ r.estado }}</span></td>
+            <td>
+                {% if r.estado == 'Ativa' %}
+                    <a href="/cancelar-reserva/{{ r.id }}" class="btn btn-sm btn-outline-danger">Cancelar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

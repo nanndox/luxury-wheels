@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Luxury Wheels</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">Luxury Wheels</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/veiculos">Ver Frota</a>
+                {% if session.get('user_id') %}
+                    <a class="nav-link" href="/minhas-reservas">Minhas Reservas</a>
+                    {% if session.get('user_tipo') == 'gestor' %}
+                        <a class="nav-link text-warning fw-bold" href="/admin">Painel Gestão</a>
+                    {% endif %}
+                    <a class="nav-link text-danger" href="/logout">Sair ({{ session['user_nome'] }})</a>
+                {% else %}
+                    <a class="nav-link" href="/login">Entrar</a>
+                    <a class="nav-link" href="/registo">Registar</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="alert alert-info">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
